@@ -1,0 +1,32 @@
+/* The live account control is drawn inside a Shopify shadow root. */
+#header-nav .preview-account-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.355rem;
+  min-height: 2.355rem;
+  text-decoration: none;
+  color: inherit;
+  font: 400 13.333333px/1.375 Arial, sans-serif;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  text-align: center;
+  -webkit-text-size-adjust: auto;
+}
+
+#header-nav .preview-account-link > div {
+  width: 100%;
+}
+
+body.predictive-search-active {
+  overflow: hidden;
+}
+
+.footer__newsletter-group .preview-subscription-status {
+  margin: 0.5rem 0 0;
+}
+
+.preview-subscription-status a {
+  text-decoration: underline;
+}

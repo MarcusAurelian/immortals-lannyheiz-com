@@ -1,0 +1,22 @@
+/* The Tovala offer sends shoppers to the partner. Its Shopify cart bar is never shown. */
+.theme-template-suffix-tovala .sticky_add_to_cart {
+  display: none;
+}
+
+.splide-image .pulling-thumbnails {
+  cursor: grabbing;
+  scroll-behavior: auto;
+}
+
+/* The theme styles this strip via its original framework ref. */
+@media (width < 768px) {
+  .splide-image [id^="x-product-thumbnail-"] {
+    padding-inline: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdp__news-ticker .animate-scroll-banner {
+    animation-play-state: paused;
+  }
+}

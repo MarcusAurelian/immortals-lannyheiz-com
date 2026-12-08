@@ -1,0 +1,24 @@
+.heading-size--heading_FydhXD {
+                  font-size: 1.35rem;
+                }
+                .color-text-heading_FydhXD {
+                  
+                    --colors-heading: 17, 28, 53;
+                  
+                  
+                    --colors-text: 17, 28, 53;
+                  
+                }
+                .dark .color-text-heading_FydhXD {
+                  
+                    --colors-heading: var(--colors-heading-secondary);
+                  
+                  
+                    --colors-text: var(--colors-text-secondary);
+                  
+                }
+                @media (min-width: 768px) {
+                  .heading-size--heading_FydhXD {
+                    font-size: 2.25rem;
+                  }
+                }

@@ -1,0 +1,55 @@
+.heading-template--27964784279837__comparison_table_VAC4pJ {
+    font-size: 1.35rem;
+  }
+  @media (min-width: 767px) {
+    .heading-template--27964784279837__comparison_table_VAC4pJ {
+      font-size: 2.25rem;
+    }
+  }
+  #shopify-section-template--27964784279837__comparison_table_VAC4pJ {
+    
+      background: #111c35;
+      --background-color: 17, 28, 53;
+    
+    
+      --colors-line-and-border: 212,205,185;
+    
+    
+      --colors-text: 241,236,222;
+    
+    
+      --colors-heading: 241,236,222;
+    
+  }
+  .dark #shopify-section-template--27964784279837__comparison_table_VAC4pJ {background: #282928;
+      --background-color:  40,41,40;        
+      --colors-line-and-border: 49, 49, 49;
+    
+            
+      --colors-text: 225, 227, 225;
+    
+            
+      --colors-heading: 255, 255, 255;
+    
+  }
+  .table-highlight-template--27964784279837__comparison_table_VAC4pJ:after,
+  .table-highlight-template--27964784279837__comparison_table_VAC4pJ {
+    
+      background: #f1ecde;
+    
+  }
+  .dark .table-highlight-template--27964784279837__comparison_table_VAC4pJ:after,
+  .dark .table-highlight-template--27964784279837__comparison_table_VAC4pJ {
+    
+      background: #2f302f;
+    
+  }
+  
+    #shopify-section-template--27964784279837__comparison_table_VAC4pJ .criterion-detail-product {
+      color: #0D1934;
+    }
+  
+  
+    .dark #shopify-section-template--27964784279837__comparison_table_VAC4pJ .criterion-detail-product {
+      color: #F6F4EC;
+    }

@@ -1,0 +1,29 @@
+.content-template--27964784279837__main {
+    background: #f6f4ec;
+  }
+  .dark .content-template--27964784279837__main {
+    background: #282928;
+  }
+  .title-size--template--27964784279837__main {
+    font-size: 1.35rem;
+  }
+  @media (min-width: 767px) {
+    .title-size--template--27964784279837__main {
+      font-size: 2.25rem;
+    }
+  }
+  .main-product-template--27964784279837__main.product-page {
+    padding-top: 1rem;
+  }
+  .main-product-template--27964784279837__main #product-media-template--27964784279837__main {
+    top: calc(var(--height-header) + 1rem);
+  }
+  .main-product-template--27964784279837__main #x-product-thumbnail-template--27964784279837__main {
+    overflow-x: auto;
+  }
+  .partnerships-elevator-pitch {
+    font-size: 1rem;
+  }
+  @media (max-width: 749px) {
+    .section-static-trust-bar { display: none !important; }
+  }

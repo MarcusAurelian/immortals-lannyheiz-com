@@ -1,0 +1,8 @@
+.transition-fade .x-splide-slide.is-active .image-detail,
+.transition-fade .x-splide-slide:first-child .image-detail, 
+.transition-fade .x-splide-slide.is-next .image-detail {
+  display: block;
+}
+.transition-fade .x-splide-slide .image-detail {
+  display: none;
+}
