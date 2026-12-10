@@ -27,25 +27,39 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="../partner/site.css" />
+    <link rel="stylesheet" href="../partner/site.css?v=4" />
     <link rel="modulepreload" href="../partner/common.js?v=3" />
-    <link rel="modulepreload" href="../partner/menu.js?v=3" />
-    <link rel="modulepreload" href="../partner/menu-data.js" />
-    <script type="module" src="../partner/product.js?v=3"></script>
+    <link rel="modulepreload" href="../partner/menu.js?v=4" />
+    <link rel="modulepreload" href="../partner/menu-data.js?v=4" />
+    <script type="module" src="../partner/product.js?v=4"></script>
   </head>
   <body data-page="product">
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head" data-header></header>
     <main id="main">
       <div class="shell trail" data-trail></div>
-      <section class="product-hero">
-        <div class="shell hero-grid">
+      <section class="shell product-hero" aria-labelledby="product-title">
+        <div class="hero-stage">
+          <div class="hero-plates" aria-hidden="true">
+            <img src="../partner/media/hero-omelette.webp" alt="" width="381" height="381" />
+            <img src="../partner/media/hero-soup.webp" alt="" width="378" height="378" />
+            <img
+              src="../partner/media/hero-grilled-plate.webp"
+              alt=""
+              width="397"
+              height="409"
+              fetchpriority="high"
+            />
+            <img src="../partner/media/hero-salad.webp" alt="" width="394" height="394" />
+            <img src="../partner/media/berry-chia.webp" alt="" width="354" height="355" />
+            <img src="../partner/media/hero-dip-platter.webp" alt="" width="384" height="383" />
+          </div>
           <div class="hero-copy">
             <div class="brand-pair">
               <img src="../partner/media/kcal-light.png" alt="Kcal" /><i aria-hidden="true"></i
               ><img src="../partner/media/blueprint.svg" alt="Blueprint Bryan Johnson" />
             </div>
-            <h1>Blueprint Protocol</h1>
+            <h1 id="product-title">Blueprint Protocol</h1>
             <p>
               A full day of meals and snacks built around Bryan Johnson’s nutrition guidelines. Cooked by
               Kcal chefs and delivered fresh to your door.
@@ -56,22 +70,14 @@
               ><a class="text-link invert" href="#sample-week">See a sample week</a>
             </div>
           </div>
-          <img
-            class="hero-photo"
-            src="../partner/media/daily-spread.webp"
-            alt="The Kcal × Blueprint chiller bag with a full day of meals"
-            width="1440"
-            height="960"
-            fetchpriority="high"
-          />
+          <div class="product-facts glass-panel" role="group" aria-label="Plan at a glance">
+            <div><b>1,400 to 1,700</b><span>target kcal per day</span></div>
+            <div><b>4 + 3</b><span>meals + snacks per day</span></div>
+            <div><b>2 variants</b><span>protein-based or veg mix</span></div>
+            <div><b>1 drink</b><span>daily hydration</span></div>
+          </div>
         </div>
       </section>
-      <div class="shell product-facts">
-        <div><b>1,400 to 1,700</b><span>kcal per day</span></div>
-        <div><b>4 meals + 3 snacks</b><span>per delivery day</span></div>
-        <div><b>2 variants</b><span>protein-based or mixed</span></div>
-        <div><b>1 drink</b><span>daily hydration</span></div>
-      </div>
       <section class="shell configure section" id="customise" aria-labelledby="configure-title">
         <div class="configure-visual">
           <div class="plate-scene">
@@ -84,8 +90,11 @@
               src="../partner/media/quinoa-plate.webp"
               alt="Chicken quinoa salad with pistachios"
             />
+            <p class="delivery-caption glass-panel">
+              <strong>Cooked fresh by Kcal chefs</strong
+              ><span>Delivered to your door on each plan day.</span>
+            </p>
           </div>
-          <p>Spiced tilapia and chicken quinoa salad from Kcal’s protein-based sample menu.</p>
         </div>
         <div class="configure-form">
           <div class="config-context">
@@ -157,9 +166,7 @@
             </details>
           </form>
           <div class="estimate">
-            <div>
-              <span>Illustrative price per meal</span><strong data-price="unit">AED 45.94</strong>
-            </div>
+            <div><span>Premium price per meal</span><strong data-price="unit">AED 45.94</strong></div>
             <p>
               <b data-price="total">AED 3,675</b> for <span data-price="deliveries">20</span> delivery
               days · <span data-price="meals">80</span> meals
@@ -180,16 +187,13 @@
         <div class="shell section">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">Protein-based sample · Tuesday</p>
+              <p class="eyebrow" id="day-label">Fully protein-based · Tuesday</p>
               <h2>One day on the plan</h2>
             </div>
-            <p>From breakfast to your evening snack. Open a dish for a closer look.</p>
+            <p>Explore the dishes in a day’s delivery.</p>
           </div>
           <div class="dish-grid" id="day-cards"></div>
-          <div class="daily-total">
-            <span>Sample day total</span><b>1,522 kcal</b><span>123 g protein</span><span>77 g fat</span
-            ><span>96 g carbs</span>
-          </div>
+          <div class="daily-total" id="day-nutrition"></div>
         </div>
       </section>
       <section class="shell section week-section" id="sample-week" aria-labelledby="week-heading">
@@ -199,31 +203,21 @@
             <h2 id="week-heading">A week at a glance</h2>
           </div>
         </div>
-        <div class="filters sample-filters" role="group" aria-label="Browse a sample menu">
-          <button type="button" data-sample="protein" aria-pressed="true">Fully protein-based</button
-          ><button type="button" data-sample="mixed" aria-pressed="false">Veg &amp; protein mix</button>
-        </div>
-        <div id="protein-week">
-          <div id="week-desktop"></div>
-          <div id="week-mobile"></div>
-          <p class="fine">
-            Daily totals are from Kcal’s sample menu. Dishes rotate. The evening snack is specified for
-            Tuesday only.
-          </p>
-        </div>
-        <div class="mixed-panel" id="mixed-week" hidden>
-          <h3>Veg &amp; protein mix</h3>
-          <p>
-            Vegetarian and protein-based dishes across the day. Kcal has supplied the daily averages. The
-            full mixed sample week is awaiting confirmation.
-          </p>
-          <div class="mix-macros">
-            <b>1,533 kcal</b><span>95 g protein</span><span>131 g carbs</span><span>76 g fat</span>
+        <div class="week-tools">
+          <div class="filters sample-filters" role="group" aria-label="Browse a sample menu">
+            <button type="button" data-sample="protein" aria-pressed="true">Fully protein-based</button
+            ><button type="button" data-sample="mixed" aria-pressed="false">
+              Veg &amp; protein mix
+            </button>
           </div>
-          <button class="text-link" type="button" id="see-protein">
-            View the protein-based sample week
-          </button>
+          <label class="menu-week-label" for="menu-week"
+            >Sample week
+            <select id="menu-week" aria-controls="week-desktop week-mobile"></select>
+          </label>
         </div>
+        <div id="week-desktop"></div>
+        <div id="week-mobile"></div>
+        <p class="fine">Nutrition totals cover the full delivery day. Dishes rotate.</p>
       </section>
       <section class="how-section" id="how-it-works">
         <div class="shell section how-grid">
@@ -279,13 +273,12 @@
           </details>
           <details class="faq">
             <summary>
-              How is the example price calculated?<i class="plus" aria-hidden="true"></i>
+              How is the price per meal calculated?<i class="plus" aria-hidden="true"></i>
             </summary>
             <p>
-              The preview uses the four-week Kcal Wellness reference of AED 3,675 over 20 delivery days.
-              It counts four meals per day and excludes snacks and the drink. All durations use the same
-              illustrative daily rate. Kcal will confirm Blueprint rates, any discounts and the bag
-              deposit.
+              The four-week premium plan starts at AED 3,675 for 20 delivery days. At four meals a day,
+              that works out to 80 meals at AED 45.94 per meal. Snacks and a hydration drink are included
+              in each delivery.
             </p>
           </details>
           <details class="faq">
@@ -317,7 +310,7 @@
       <div class="sticky-price">
         <div class="shell">
           <div class="sticky-amount">
-            <small>Illustrative plan total</small><strong data-price="total">AED 3,675</strong
+            <small>Premium plan total</small><strong data-price="total">AED 3,675</strong
             ><span><span data-price="unit">AED 45.94</span> / meal</span>
           </div>
           <a
