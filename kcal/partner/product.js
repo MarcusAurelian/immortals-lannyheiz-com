@@ -1,4 +1,5 @@
 import {
+  enablePreviewControls,
   mountSite,
   readPlan,
   planUrl,
@@ -6,8 +7,8 @@ import {
   writePriceFields,
   readDemo,
   saveDemo,
-} from "./common.js";
-import { initMenu, showSample } from "./menu.js";
+} from "./common.js?v=2";
+import { initMenu, showSample } from "./menu.js?v=2";
 
 mountSite();
 const form = document.querySelector("#plan-form");
@@ -57,3 +58,6 @@ window.addEventListener("pageshow", (event) => {
     showSample(plan.variant);
   }
 });
+
+enablePreviewControls();
+document.querySelector("#loading-plan").hidden = true;

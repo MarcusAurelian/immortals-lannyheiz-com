@@ -28,7 +28,10 @@
       crossorigin
     />
     <link rel="stylesheet" href="../partner/site.css" />
-    <script type="module" src="../partner/product.js"></script>
+    <link rel="modulepreload" href="../partner/common.js?v=2" />
+    <link rel="modulepreload" href="../partner/menu.js?v=2" />
+    <link rel="modulepreload" href="../partner/menu-data.js" />
+    <script type="module" src="../partner/product.js?v=2"></script>
   </head>
   <body data-page="product">
     <a class="skip" href="#main">Skip to content</a>
@@ -89,7 +92,8 @@
             <span>Blueprint Protocol</span><a href="#sample-week">View sample week</a>
           </div>
           <h2 id="configure-title">Customise your plan</h2>
-          <form id="plan-form">
+          <p id="loading-plan" class="fine" role="status">Loading plan options…</p>
+          <form id="plan-form" data-await-controls inert aria-busy="true">
             <fieldset>
               <legend>Menu variant</legend>
               <div class="variants">
@@ -161,7 +165,13 @@
               days · <span data-price="meals">80</span> meals
             </p>
           </div>
-          <a class="btn primary next-cta" href="../checkout/" data-plan-link="checkout/"
+          <a
+            class="btn primary next-cta"
+            href="../checkout/"
+            data-plan-link="checkout/"
+            data-await-controls
+            inert
+            aria-busy="true"
             >Continue to checkout <span aria-hidden="true">→</span></a
           >
         </div>
@@ -310,7 +320,13 @@
             <small>Illustrative plan total</small><strong data-price="total">AED 3,675</strong
             ><span><span data-price="unit">AED 45.94</span> / meal</span>
           </div>
-          <a class="btn primary" href="../checkout/" data-plan-link="checkout/"
+          <a
+            class="btn primary"
+            href="../checkout/"
+            data-plan-link="checkout/"
+            data-await-controls
+            inert
+            aria-busy="true"
             >Continue to checkout <span aria-hidden="true">→</span></a
           >
         </div>

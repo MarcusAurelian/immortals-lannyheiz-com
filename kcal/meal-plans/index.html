@@ -28,7 +28,8 @@
       crossorigin
     />
     <link rel="stylesheet" href="../partner/site.css" />
-    <script type="module" src="../partner/overview.js"></script>
+    <link rel="modulepreload" href="../partner/common.js?v=2" />
+    <script type="module" src="../partner/overview.js?v=2"></script>
   </head>
   <body data-page="overview">
     <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +38,14 @@
       <div class="shell trail" data-trail></div>
       <section class="shell overview">
         <h1>Choose your meal plan</h1>
-        <div class="filters" role="group" aria-label="Filter meal plans">
+        <div
+          class="filters"
+          role="group"
+          aria-label="Filter meal plans"
+          data-await-controls
+          inert
+          aria-busy="true"
+        >
           <button type="button" data-filter="all" aria-pressed="true">All plans</button>
           <button type="button" data-filter="blueprint" aria-pressed="false">
             Longevity by Bryan Johnson

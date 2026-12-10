@@ -1826,3 +1826,10 @@ body:has(dialog[open]) {
     scroll-behavior: auto !important;
   }
 }
+
+[data-await-controls][inert] {
+  opacity: 0.55;
+}
+#loading-plan {
+  margin-bottom: 8px;
+}

@@ -137,3 +137,10 @@ export function mountSite() {
   document.querySelector("[data-footer]").innerHTML =
     `<div class="shell foot-inner"><a class="footer-brand" href="${plans}"><img src="${media}kcal-light.png" width="43" height="43" alt="Kcal"><span aria-hidden="true">×</span><img src="${media}blueprint.svg" width="125" height="24" alt="Blueprint Bryan Johnson"></a><nav aria-label="Footer"><a href="${plans}">Meal plans</a><a href="${root}">Blueprint story</a><a href="https://kcallife.com/terms/">Kcal delivery terms</a></nav><span class="foot-note">Partner preview · UAE</span></div>`;
 }
+
+export function enablePreviewControls() {
+  for (const element of document.querySelectorAll("[data-await-controls]")) {
+    element.inert = false;
+    element.removeAttribute("aria-busy");
+  }
+}

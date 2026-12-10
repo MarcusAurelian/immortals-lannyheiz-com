@@ -1,4 +1,4 @@
-import { media } from "./common.js";
+import { media } from "./common.js?v=2";
 import { days, dailyNutrition, menuRows, tuesdayCards } from "./menu-data.js";
 
 const dayCards = document.querySelector("#day-cards");

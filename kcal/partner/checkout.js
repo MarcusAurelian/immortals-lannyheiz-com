@@ -1,4 +1,5 @@
 import {
+  enablePreviewControls,
   mountSite,
   readPlan,
   variants,
@@ -8,7 +9,7 @@ import {
   fillText,
   readDemo,
   saveDemo,
-} from "./common.js";
+} from "./common.js?v=2";
 
 mountSite();
 const plan = readPlan();
@@ -111,3 +112,5 @@ function confirmation() {
 fillPlan();
 if (document.body.dataset.page === "checkout") checkout();
 else confirmation();
+
+enablePreviewControls();

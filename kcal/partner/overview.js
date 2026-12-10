@@ -1,4 +1,11 @@
-import { mountSite, readDemo, readPlan, planUrl, updatePlanLinks } from "./common.js";
+import {
+  enablePreviewControls,
+  mountSite,
+  readDemo,
+  readPlan,
+  planUrl,
+  updatePlanLinks,
+} from "./common.js?v=2";
 mountSite();
 const options = ["all", "blueprint", "balance", "weight-loss", "longevity"];
 const buttons = [...document.querySelectorAll("[data-filter]")];
@@ -31,3 +38,5 @@ buttons.forEach((button) =>
 window.addEventListener("popstate", showCategory);
 window.addEventListener("pageshow", showCategory);
 showCategory();
+
+enablePreviewControls();

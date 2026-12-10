@@ -28,7 +28,8 @@
       crossorigin
     />
     <link rel="stylesheet" href="../partner/site.css" />
-    <script type="module" src="../partner/checkout.js"></script>
+    <link rel="modulepreload" href="../partner/common.js?v=2" />
+    <script type="module" src="../partner/checkout.js?v=2"></script>
   </head>
   <body data-page="checkout">
     <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +39,7 @@
       <section class="shell checkout-section">
         <h1>Checkout</h1>
         <p class="lede">Review your Blueprint plan and try a sample delivery.</p>
-        <form id="checkout-form" class="checkout-grid">
+        <form id="checkout-form" class="checkout-grid" data-await-controls inert aria-busy="true">
           <div class="checkout-fields">
             <section class="box">
               <h2>Delivery details</h2>
