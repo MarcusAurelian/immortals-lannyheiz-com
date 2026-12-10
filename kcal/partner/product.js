@@ -61,3 +61,16 @@ window.addEventListener("pageshow", (event) => {
 
 enablePreviewControls();
 document.querySelector("#loading-plan").hidden = true;
+
+function revealDeliveryPackaging() {
+  if (location.hash !== "#delivery-packaging") return;
+  const answer = document.getElementById("delivery-packaging");
+  const faq = answer.closest("details");
+  if (!faq.open) {
+    faq.open = true;
+    faq.scrollIntoView({ block: "start" });
+  }
+}
+
+window.addEventListener("hashchange", revealDeliveryPackaging);
+revealDeliveryPackaging();
