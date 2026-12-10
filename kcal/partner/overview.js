@@ -7,7 +7,6 @@ import {
   updatePlanLinks,
 } from "./common.js?v=3";
 mountSite();
-const options = ["all", "blueprint", "balance", "weight-loss", "longevity"];
 const buttons = [...document.querySelectorAll("[data-filter]")];
 const cards = [...document.querySelectorAll("[data-category]")];
 function showCategory() {
@@ -15,7 +14,7 @@ function showCategory() {
   if (new URL(location.href).searchParams.has("variant")) updatePlanLinks(readPlan());
   else if (previous) updatePlanLinks(readPlan(planUrl("blueprint-protocol/", previous)));
   const incoming = new URL(location.href).searchParams.get("category");
-  const selected = options.includes(incoming) ? incoming : "all";
+  const selected = buttons.some((button) => button.dataset.filter === incoming) ? incoming : "all";
   buttons.forEach((button) =>
     button.setAttribute("aria-pressed", String(button.dataset.filter === selected)),
   );
