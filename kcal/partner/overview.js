@@ -5,7 +5,7 @@ import {
   readPlan,
   planUrl,
   updatePlanLinks,
-} from "./common.js?v=2";
+} from "./common.js?v=3";
 mountSite();
 const options = ["all", "blueprint", "balance", "weight-loss", "longevity"];
 const buttons = [...document.querySelectorAll("[data-filter]")];

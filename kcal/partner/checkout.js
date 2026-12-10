@@ -9,7 +9,7 @@ import {
   fillText,
   readDemo,
   saveDemo,
-} from "./common.js?v=2";
+} from "./common.js?v=3";
 
 mountSite();
 const plan = readPlan();

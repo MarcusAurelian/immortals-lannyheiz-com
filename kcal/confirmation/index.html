@@ -22,7 +22,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="../partner/site.css" />
-    <script type="module" src="../partner/checkout.js?v=2"></script>
+    <script type="module" src="../partner/checkout.js?v=3"></script>
   </head>
   <body data-page="confirmation">
     <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
                 <dd data-price="total"></dd>
               </div>
             </dl>
-            <div class="actions">
+            <div class="actions" data-await-controls inert aria-busy="true">
               <a
                 class="btn primary"
                 href="../blueprint-protocol/#customise"

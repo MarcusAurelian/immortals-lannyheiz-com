@@ -7,8 +7,8 @@ import {
   writePriceFields,
   readDemo,
   saveDemo,
-} from "./common.js?v=2";
-import { initMenu, showSample } from "./menu.js?v=2";
+} from "./common.js?v=3";
+import { initMenu, showSample } from "./menu.js?v=3";
 
 mountSite();
 const form = document.querySelector("#plan-form");

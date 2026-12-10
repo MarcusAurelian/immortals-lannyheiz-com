@@ -78,7 +78,9 @@ export function saveDemo(values) {
 }
 export function updatePlanLinks(plan) {
   document.querySelectorAll("[data-plan-link]").forEach((link) => {
-    link.href = planUrl(link.dataset.planLink, plan, link.dataset.anchor || "");
+    const url = planUrl(link.dataset.planLink, plan, link.dataset.anchor || "");
+    if (link.dataset.planCategory) url.searchParams.set("category", link.dataset.planCategory);
+    link.href = url.href;
   });
 }
 export function mountSite() {
@@ -136,6 +138,15 @@ export function mountSite() {
       .join("")}</ol>`;
   document.querySelector("[data-footer]").innerHTML =
     `<div class="shell foot-inner"><a class="footer-brand" href="${plans}"><img src="${media}kcal-light.png" width="43" height="43" alt="Kcal"><span aria-hidden="true">×</span><img src="${media}blueprint.svg" width="125" height="24" alt="Blueprint Bryan Johnson"></a><nav aria-label="Footer"><a href="${plans}">Meal plans</a><a href="${root}">Blueprint story</a><a href="https://kcallife.com/terms/">Kcal delivery terms</a></nav><span class="foot-note">Partner preview · UAE</span></div>`;
+  // Returning to the overview carries the current plan even in a new tab.
+  const overview = new URL(plans);
+  for (const link of document.querySelectorAll("a[href]")) {
+    const target = new URL(link.href);
+    if (target.origin !== overview.origin || target.pathname !== overview.pathname) continue;
+    link.dataset.planLink = "meal-plans/";
+    if (target.searchParams.has("category"))
+      link.dataset.planCategory = target.searchParams.get("category");
+  }
 }
 
 export function enablePreviewControls() {
