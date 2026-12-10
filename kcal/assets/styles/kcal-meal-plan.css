@@ -33,9 +33,8 @@
 }
 .kcal-offer__total strong { font-weight: 600; }
 .kcal-offer__note { margin: .4rem 0 0; color: #49556a; font-size: .84rem; line-height: 1.4; }
-.kcal-offer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.1rem; margin: .7rem 0 0; font-size: .875rem; }
-.kcal-offer__links a { color: #1d2c4e; text-decoration: underline; text-underline-offset: .16em; }
-.pdp-meal-favorites__image.kcal-menu-dish { background: #e9eee6; object-fit: contain; padding: 6%; }
+.pdp-meal-favorites__image.kcal-menu-dish,
+.splide-image .kcal-menu-dish { background: #e9eee6; object-fit: contain; padding: 6%; }
 .kcal-plan-steps > li + li { margin-top: 15px; }
 #daily-delivery .kcal-delivery-image {
   display: block;
@@ -43,7 +42,6 @@
   height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  object-position: center 68%;
 }
 #kcal-hero-offer, #meal-menu, #daily-delivery, #faqsAccordionSection { scroll-margin-top: 7rem; }
 .kcal-footer-contact { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
