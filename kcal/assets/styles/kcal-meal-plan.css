@@ -36,6 +36,7 @@
 .pdp-meal-favorites__image.kcal-menu-dish,
 .splide-image .kcal-menu-dish { background: #e9eee6; object-fit: contain; padding: 6%; }
 .kcal-plan-steps > li + li { margin-top: 15px; }
+#daily-delivery .image-wrapper-mobile { width: 100%; }
 #daily-delivery .kcal-delivery-image {
   display: block;
   width: 100%;
