@@ -27,7 +27,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="../partner/site.css?v=4" />
+    <link rel="stylesheet" href="../partner/site.css?v=5" />
     <link rel="modulepreload" href="../partner/common.js?v=3" />
     <link rel="modulepreload" href="../partner/menu.js?v=4" />
     <link rel="modulepreload" href="../partner/menu-data.js?v=4" />
@@ -81,15 +81,22 @@
       <section class="shell configure section" id="customise" aria-labelledby="configure-title">
         <div class="configure-visual">
           <div class="plate-scene">
-            <img
-              class="first-plate"
-              src="../partner/media/tilapia-plate.webp"
-              alt="Spiced tilapia with vegetables"
-            /><img
-              class="second-plate"
-              src="../partner/media/quinoa-plate.webp"
-              alt="Chicken quinoa salad with pistachios"
-            />
+            <div class="selector-plates">
+              <img
+                class="first-plate"
+                src="../partner/media/tilapia-plate.webp"
+                alt="Spiced tilapia with vegetables"
+                width="587"
+                height="640"
+              />
+              <img
+                class="second-plate"
+                src="../partner/media/quinoa-plate.webp"
+                alt="Chicken quinoa salad with pistachios"
+                width="634"
+                height="640"
+              />
+            </div>
             <p class="delivery-caption glass-panel">
               <strong>Cooked fresh by Kcal chefs</strong
               ><span>Delivered to your door on each plan day.</span>
@@ -109,14 +116,12 @@
                 <label class="variant"
                   ><input type="radio" name="variant" value="protein" checked /><span
                     ><strong>Fully protein-based</strong
-                    ><small>Protein-based dishes throughout the day.</small
                     ><em>1,537 kcal · 116 g protein daily average</em></span
                   ></label
                 >
                 <label class="variant"
                   ><input type="radio" name="variant" value="mixed" /><span
                     ><strong>Veg &amp; protein mix</strong
-                    ><small>A mix of vegetarian and protein-based dishes.</small
                     ><em>1,533 kcal · 95 g protein daily average</em></span
                   ></label
                 >
@@ -166,7 +171,7 @@
             </details>
           </form>
           <div class="estimate">
-            <div><span>Premium price per meal</span><strong data-price="unit">AED 45.94</strong></div>
+            <div><span>Price per meal</span><strong data-price="unit">AED 45.94</strong></div>
             <p>
               <b data-price="total">AED 3,675</b> for <span data-price="deliveries">20</span> delivery
               days · <span data-price="meals">80</span> meals
@@ -276,9 +281,9 @@
               How is the price per meal calculated?<i class="plus" aria-hidden="true"></i>
             </summary>
             <p>
-              The four-week premium plan starts at AED 3,675 for 20 delivery days. At four meals a day,
-              that works out to 80 meals at AED 45.94 per meal. Snacks and a hydration drink are included
-              in each delivery.
+              The four-week plan starts at AED 3,675 for 20 delivery days. At four meals a day, that
+              works out to 80 meals at AED 45.94 per meal. Snacks and a hydration drink are included in
+              each delivery.
             </p>
           </details>
           <details class="faq">
@@ -310,7 +315,7 @@
       <div class="sticky-price">
         <div class="shell">
           <div class="sticky-amount">
-            <small>Premium plan total</small><strong data-price="total">AED 3,675</strong
+            <small>Plan total</small><strong data-price="total">AED 3,675</strong
             ><span><span data-price="unit">AED 45.94</span> / meal</span>
           </div>
           <a
