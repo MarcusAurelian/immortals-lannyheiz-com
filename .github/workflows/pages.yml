@@ -1,0 +1,41 @@
+name: Publish protected preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Encrypt the preview
+        env:
+          PAGES_PREVIEW_PASSWORD: ${{ secrets.PAGES_PREVIEW_PASSWORD }}
+        run: node tools/preview/build.mjs "$RUNNER_TEMP/protected-pages"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/protected-pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish encrypted site
+        id: publish
+        uses: actions/deploy-pages@v4
