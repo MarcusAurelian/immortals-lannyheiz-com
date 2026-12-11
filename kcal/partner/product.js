@@ -8,7 +8,7 @@ import {
   readDemo,
   saveDemo,
 } from "./common.js?v=3";
-import { initMenu, showSample } from "./menu.js?v=4";
+import { initMenu, showSample } from "./menu.js?v=5";
 
 mountSite();
 const form = document.querySelector("#plan-form");

@@ -708,7 +708,7 @@ details[open] > summary .chevron {
 }
 .product-facts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: clamp(15px, 1.75vw, 24px) 0;
   border-radius: clamp(16px, 1.8vw, 24px);
 }
@@ -1137,10 +1137,6 @@ legend {
 .dish-day-total b {
   color: var(--navy);
 }
-.day-drink {
-  margin-left: auto;
-  color: var(--muted);
-}
 .week-tools {
   display: flex;
   align-items: center;
@@ -1271,10 +1267,6 @@ legend {
 .evening {
   --tint: #edf0f8;
   --solid: #c2cce4;
-}
-.drink {
-  --tint: #e2f3ef;
-  --solid: #9dd2c6;
 }
 .week-section .fine {
   margin-top: 12px;
@@ -1933,19 +1925,16 @@ body:has(dialog[open]) {
   }
   .product-facts {
     grid-row: 3;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
     gap: 0;
     padding: 4px 0;
   }
   .product-facts div {
     margin-block: 9px;
-    padding-inline: 12px;
+    padding-inline: clamp(7px, 2vw, 12px);
   }
   .product-facts b {
     font-size: clamp(18px, 4.6vw, 25px);
-  }
-  .product-facts div:nth-child(3) {
-    border: 0;
   }
   .product-facts span {
     font-size: 12px;
@@ -1955,9 +1944,6 @@ body:has(dialog[open]) {
   }
   .featured-dish-photo img {
     width: min(48%, 175px);
-  }
-  .day-drink {
-    margin-left: 0;
   }
   .section {
     padding-block: 44px;
@@ -2086,6 +2072,21 @@ body:has(dialog[open]) {
   }
   .foot-inner nav {
     font-size: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .product-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .product-facts > div:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 clamp(7px, 2vw, 12px);
+    padding: 8px 0 5px;
+    border-left: 0;
+    border-top: 1px solid rgb(29 44 78 / 20%);
   }
 }
 @media (max-width: 400px) {

@@ -1,5 +1,5 @@
 import { media, variants } from "./common.js?v=3";
-import { sampleMenus } from "./menu-data.js?v=4";
+import { sampleMenus } from "./menu-data.js?v=5";
 
 const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const courses = [
@@ -8,7 +8,6 @@ const courses = [
   { key: "lunch", label: "Lunch" },
   { key: "pm", label: "PM snack" },
   { key: "dinner", label: "Dinner" },
-  { key: "drink", label: "Hydration" },
 ];
 const featured = { protein: { week: 1, day: 1 }, mixed: { week: 0, day: 0 } };
 
@@ -49,9 +48,6 @@ function escapeText(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 }
-function dishName(name) {
-  return escapeText(name.replace(/^Hydration - /, ""));
-}
 function nutritionMarkup(n) {
   return `<b>${number.format(n.kcal)} kcal</b><span>${n.protein} g protein</span><span>${n.carbs} g carbs</span><span>${n.fat} g fat</span>`;
 }
@@ -62,7 +58,7 @@ function courseButtons(week, day, course) {
   return sampleMenus[activeVariant][week].days[day].courses[course]
     .map(
       (name, index) =>
-        `<button type="button" ${coordinates(week, day, course, index)}>${dishName(name)}</button>`,
+        `<button type="button" ${coordinates(week, day, course, index)}>${escapeText(name)}</button>`,
     )
     .join("");
 }
@@ -90,17 +86,16 @@ function renderFeaturedDay() {
         const paired = row === 1 ? menu[row][0] : row === 4 ? menu[row][1] : "";
         return `<button type="button" class="dish-card" ${coordinates(week, day, row, item)}>
         <span class="dish-image ${courses[row].key}"><img src="${media}${photos[name]}" alt="" loading="lazy"></span>
-        <span class="dish-copy"><small>${courses[row].label}</small><strong>${dishName(name)}</strong>
-        ${paired ? `<span class="card-extra">With ${dishName(paired)}</span>` : ""}<i aria-hidden="true">↗</i></span></button>`;
+        <span class="dish-copy"><small>${courses[row].label}</small><strong>${escapeText(name)}</strong>
+        ${paired ? `<span class="card-extra">With ${escapeText(paired)}</span>` : ""}<i aria-hidden="true">↗</i></span></button>`;
       })
       .join("");
   } else {
     const lunch = menu[2][0];
     dayCards.innerHTML = `<button class="featured-dish-photo" type="button" ${coordinates(week, day, 2, 0)}>
       <img src="${media}quinoa-plate.webp" alt="" loading="lazy">
-      <span>${dishName(lunch)} <i aria-hidden="true">↗</i></span></button>
+      <span>${escapeText(lunch)} <i aria-hidden="true">↗</i></span></button>
       <div class="featured-day-list">${courses
-        .slice(0, 5)
         .map(
           (course, index) =>
             `<div><b>${course.label}</b><div>${courseButtons(week, day, index)}</div></div>`,
@@ -108,7 +103,7 @@ function renderFeaturedDay() {
         .join("")}</div>`;
   }
   document.querySelector("#day-nutrition").innerHTML =
-    `<span>Full day</span>${nutritionMarkup(nutrition)}<span class="day-drink">${dishName(menu[5][0])} hydration</span>`;
+    `<span>Full day</span>${nutritionMarkup(nutrition)}`;
 }
 
 function renderMobile() {
@@ -166,12 +161,12 @@ function openDish(button) {
     .map((other, i) =>
       i === Number(dish)
         ? ""
-        : `<button class="text-link" type="button" ${coordinates(week, day, row, i)}>${dishName(other)}</button>`,
+        : `<button class="text-link" type="button" ${coordinates(week, day, row, i)}>${escapeText(other)}</button>`,
     )
     .join("");
-  detail.innerHTML = `${photo ? `<div class="dialog-media food"><img src="${media}${photo}" alt="${dishName(name)}"></div>` : ""}
+  detail.innerHTML = `${photo ? `<div class="dialog-media food"><img src="${media}${photo}" alt="${escapeText(name)}"></div>` : ""}
     <div class="dialog-copy"><p class="eyebrow">${weekdays[day]}, ${shortDate(sample.start, Number(day))} · ${courses[row].label}</p>
-    <h2 id="dish-title">${dishName(name)}</h2>
+    <h2 id="dish-title">${escapeText(name)}</h2>
     ${related ? `<div class="also"><span>Also in this meal slot</span>${related}</div>` : ""}
     <div class="detail-fact"><h3>Nutrition for the full day</h3><div class="dish-day-total">${nutritionMarkup(menu.nutrition)}</div></div>
     <div class="detail-fact"><h3>Ingredients and allergens</h3><p>Ask Kcal for the ingredient and allergen information for this dish when you customise your plan.</p></div></div>`;
